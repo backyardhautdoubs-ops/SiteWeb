@@ -1,9 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Keep the draft rules out of the public page until they are ready.
-const rulesAvailable = false;
-
 const raceFacts = [
   { value: '6,706', unit: 'km', label: 'par boucle' },
   { value: '240', unit: 'm D+', label: 'par boucle' },
@@ -18,14 +15,6 @@ const loopSteps = [
   { number: '04', title: 'Le dernier', text: 'Manquer le départ élimine. La course continue jusqu’à ce qu’il n’en reste plus qu’un.' }
 ];
 
-const rules = [
-  { title: 'Le parcours', text: 'Le parcours fait exactement 6 706 mètres (4,167 miles) avec 240 mètres de dénivelé positif par tour. Le tracé sera communiqué avant l’épreuve.' },
-  { title: 'Le départ', text: 'Chaque tour commence exactement une heure après le précédent. Trois signaux sonores sont donnés : 3 minutes, 2 minutes et 1 minute avant le départ. Tous les coureurs doivent être présents dans le sas de départ au coup de sifflet.' },
-  { title: 'Délais et validation', text: 'Le coureur doit effectuer le tour complet en moins d’une heure. S’il n’est pas dans le sas de départ au départ du tour suivant, il est éliminé (DNF).' },
-  { title: 'Assistance et équipement', text: 'L’assistance personnelle est uniquement autorisée dans la zone de ravitaillement entre les boucles. Aucune aide extérieure ni aucun pacer ne sont autorisés pendant la boucle.' },
-  { title: 'Le vainqueur', text: 'La course s’arrête lorsqu’il ne reste plus qu’un seul coureur capable d’accomplir seul une dernière boucle complète en moins d’une heure. Si aucun coureur ne réussit le dernier tour, il n’y a aucun vainqueur.' },
-  { title: 'Esprit et sécurité', text: 'Matériel obligatoire : lampe frontale et réserve d’eau minimale. La convivialité et le respect de la nature du Haut-Doubs sont obligatoires.' }
-];
 ---
 
 <BaseLayout>
@@ -202,14 +191,14 @@ const rules = [
               <a href="/backyard-haut-doubs.ics" download>Ajouter à mon agenda <span aria-hidden="true">+</span></a>
             </article>
             <article class="info-card">
-              <span class="info-icon" aria-hidden="true">↻</span><p>Le terrain de jeu</p><h3>6,706 km · 240 m D+</h3><p>Sentiers, pâturages et forêts.<br />Le tracé sera communiqué avant l’épreuve.</p>
+              <span class="info-icon" aria-hidden="true">↻</span><p>Le terrain de jeu</p><h3>6,706 km · 240 m D+</h3><p>Sentiers, pâturages et forêts.<br />Le tracé sera dévoilé le jour de la course.</p>
               <a href="#format">Préparer mon objectif <span aria-hidden="true">→</span></a>
             </article>
             <article class="info-card info-card-dark">
               <span class="info-icon" aria-hidden="true">◎</span>
-              <p>Règlement officiel</p>
-              <h3>Tout savoir avant de partir</h3>
-              <button type="button" disabled={!rulesAvailable} data-open-rules={rulesAvailable ? '' : undefined}>{rulesAvailable ? 'Consulter le règlement' : 'Prochainement disponible'} <span aria-hidden="true">{rulesAvailable ? '→' : '…'}</span></button>
+              <p>Tout savoir avant de partir</p>
+              <h3>Règlement officiel</h3>
+              <a href="/reglement-backyard-haut-doubs.pdf" download>T&#233;l&#233;charger le r&#232;glement (PDF) <span aria-hidden="true">&#8595;</span></a>
             </article>
           </div>
 
@@ -241,8 +230,10 @@ const rules = [
           <div class="faq-list">
             <details><summary>Comment s’inscrire ?<span aria-hidden="true">+</span></summary><p>Les inscriptions ouvrent le 6 décembre. <a href="https://inscription.pointcourse.com/epreuve/backyard-du-haut-doubs" target="_blank" rel="noreferrer">Consultez la page d’inscription PointCourse</a> pour les informations et l’ouverture des inscriptions.</p></details>
             <details><summary>Faut-il courir pendant 24 heures ?<span aria-hidden="true">+</span></summary><p>Non, il n’y a pas de distance minimale à viser ni de durée fixée à l’avance. Vous repartez tant que vous terminez chaque boucle en moins d’une heure et êtes présent au départ suivant. Votre objectif vous appartient.</p></details>
-            <details><summary>Comment se passent les pauses ?<span aria-hidden="true">+</span></summary><p>Le temps restant avant l’heure suivante est votre temps de récupération. Vous pouvez vous ravitailler et bénéficier de votre assistance dans la zone prévue, puis rejoindre le sas de départ avant le nouveau départ.</p></details>
-            <details><summary>Quand le parcours sera-t-il disponible ?<span aria-hidden="true">+</span></summary><p>Le tracé sera communiqué avant l’épreuve. La boucle annoncée mesure 6,706 km avec 240 mètres de dénivelé positif, au départ du Gymnase de Gilley.</p></details>
+            <details><summary>Comment se passent les pauses ?<span aria-hidden="true">+</span></summary><p>Le temps restant avant l’heure suivante est votre temps de récupération. Vous pouvez vous ravitailler dans la zone de repos, accessible aux coureurs et à un seul assistant par participant. Les spectateurs n’y sont pas admis. Rejoignez le sas avant le départ suivant.</p></details>
+            <details><summary>Quel matériel est obligatoire ?<span aria-hidden="true">+</span></summary><p>Prévoyez un téléphone portable en état de marche, une lampe frontale allumée pendant les boucles nocturnes et votre propre contenant (éco-tasse ou gobelet) pour le ravitaillement. Aucune vaisselle n’est fournie.</p></details>
+            <details><summary>Quel âge faut-il avoir et quel justificatif fournir ?<span aria-hidden="true">+</span></summary><p>Il faut avoir au moins 20 ans le jour de la course, sans limite d’âge maximum. Transmettez à l’organisation au plus tard 7 jours avant l’épreuve, par un moyen assurant sa réception, soit un Pass Prévention Santé (PPS) valide le jour de la course, soit une licence FFA valide (Athlé Compétition, Athlé Entreprise ou Athlé Running). Le PPS est valable un an à compter de sa délivrance.</p></details>
+            <details><summary>Quand le parcours sera-t-il disponible ?<span aria-hidden="true">+</span></summary><p>Le tracé sera dévoilé le jour de la course. La boucle annoncée mesure 6,706 km avec 240 mètres de dénivelé positif, au départ du Gymnase de Gilley.</p></details>
             <details><summary>Comment rejoindre l’équipe bénévole ?<span aria-hidden="true">+</span></summary><p>Contactez-nous à <a href="mailto:backyardhautdoubs@gmail.com?subject=Devenir%20b%C3%A9n%C3%A9vole">backyardhautdoubs@gmail.com</a> en indiquant vos disponibilités. L’aventure se construit aussi de l’autre côté du ravitaillement !</p></details>
           </div>
         </div>
@@ -283,7 +274,7 @@ const rules = [
         <p>Une boucle de 6,706 km.<br />Chaque heure. Jusqu’au dernier.</p>
         <div>
           <a href="mailto:backyardhautdoubs@gmail.com">Nous contacter</a>
-          <button type="button" disabled={!rulesAvailable} data-open-rules={rulesAvailable ? '' : undefined}>{rulesAvailable ? 'Règlement' : 'Règlement · Prochainement disponible'}</button>
+          <a href="/reglement-backyard-haut-doubs.pdf" download>T&#233;l&#233;charger le r&#232;glement (PDF)</a>
           <a class="footer-social-link" href="https://www.facebook.com/profile.php?id=61596075675965" target="_blank" rel="noreferrer" aria-label="Retrouvez Backyard du Haut-Doubs sur Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.6 1.6-1.6h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.2v3.1H10v8h3.5z" /></svg>
           </a>
@@ -308,25 +299,6 @@ const rules = [
       </div>
     </dialog>
 
-    {rulesAvailable && <dialog class="rules-dialog" id="rulesDialog" aria-labelledby="rules-title">
-      <div class="dialog-top">
-        <div>
-          <p class="eyebrow"><span></span> Avant de partir</p>
-          <h2 id="rules-title">Règlement officiel</h2>
-          <p>Backyard du Haut-Doubs · 18 septembre 2027</p>
-        </div>
-        <button class="dialog-close" type="button" data-close-rules aria-label="Fermer le règlement">×</button>
-      </div>
-      <div class="rules-list">
-        {rules.map((rule, index) => (
-          <article>
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <div><h3>{rule.title}</h3><p>{rule.text}</p></div>
-          </article>
-        ))}
-      </div>
-      <button class="button button-dark dialog-action" type="button" data-close-rules>J’ai compris</button>
-    </dialog>}
 
     <script>
       import '../scripts/site';
