@@ -42,8 +42,6 @@ img { max-width: 100%; }
 .site-header nav a { position: relative; padding-block: 12px; color: #f0f1e9; font-size: 12px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .site-header nav a::after { content: ''; position: absolute; right: 0; bottom: 5px; left: 0; height: 1px; background: var(--ochre-light); transform: scaleX(0); transform-origin: left; transition: transform 200ms; }
 .site-header nav a:hover::after { transform: scaleX(1); }
-.header-cta { justify-self: end; display: flex; align-items: center; gap: 24px; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 4px; color: var(--pine-deep); background: var(--ochre-light); font-size: 12px; font-weight: 700; text-decoration: none; transition: background 200ms; }
-.header-cta:hover { background: #ffd087; }
 .menu-toggle { display: none; }
 
 .hero { position: relative; display: flex; align-items: center; min-height: min(900px, max(780px, 100svh)); overflow: clip; color: white; background: var(--pine-deep); }
@@ -68,11 +66,9 @@ img { max-width: 100%; }
 .button:hover { transform: translateY(-2px); }
 .button-accent { color: var(--pine-deep); background: var(--ochre-light); }
 .button-accent:hover { background: #ffd087; }
-.button-ghost { border-color: #ffffff5c; color: white; background: #092a2729; }
-.button-ghost:hover { border-color: white; background: #ffffff12; }
 .button-dark { color: white; background: var(--pine-deep); }
 .button-dark:hover { background: var(--teal); }
-.hero-registration-note { margin: 14px 0 0; color: #c4cebf; font-size: 10px; }
+.hero-registration-note { margin: 14px 0 0; color: #c4cebf; font-size: 13px; }
 .race-pass { position: relative; align-self: end; padding: 26px; border: 1px solid #ffffff47; border-radius: 6px; background: #092a27a6; backdrop-filter: blur(18px); }
 .pass-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #d3dfd2; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 .edition-tag { padding: 4px 7px; border: 1px solid #f0b44f66; color: var(--ochre-light); white-space: nowrap; }
@@ -277,7 +273,7 @@ footer { padding-block: 50px 24px; color: #b7c8ba; background: #071f1a; }
   .info-card h3 { font-size: 1.35rem; }
 }
 @media (max-width: 1000px) {
-  .site-header { grid-template-columns: 1fr auto auto; gap: 12px; }
+  .site-header { grid-template-columns: 1fr auto; gap: 12px; }
   .brand > span { display: block; }
   .menu-toggle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff40; border-radius: 4px; color: white; background: none; }
   .menu-toggle span { width: 18px; height: 1px; background: currentColor; transition: transform 200ms; }
@@ -329,7 +325,6 @@ footer { padding-block: 50px 24px; color: #b7c8ba; background: #071f1a; }
   .brand { gap: 0; }
   .brand img { width: 64px; height: 42px; }
   .brand > span { display: none; }
-  .header-cta { gap: 16px; padding: 10px 14px; font-size: 11px; }
   .hero { min-height: 0; }
   .hero-media { object-position: 64% center; }
   .hero-shade { background: linear-gradient(90deg, #092a27d9, #092a276b), linear-gradient(0deg, #092a27f5 0%, #092a2733 65%); }
@@ -345,8 +340,6 @@ footer { padding-block: 50px 24px; color: #b7c8ba; background: #071f1a; }
   .hero-description { margin-block: 18px 24px; font-size: 14px; }
   .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .hero-actions .button { min-width: 0; width: 100%; justify-content: space-between; padding-inline: 18px; }
-  .hero-actions .button-ghost { min-height: 44px; padding: 10px 0; border: 0; background: transparent; }
-  .hero-registration-note { font-size: 9px; }
   .race-pass { padding: 20px; }
   .pass-top, .pass-date { display: none; }
   .pass-place { flex-direction: row; font-size: 10px; }
