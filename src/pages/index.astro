@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const registrationUrl = 'https://yaka-chrono.com/etn/backyard-haut-doubs/';
+
 const raceFacts = [
   { value: '6,706', unit: 'km', label: 'par boucle' },
   { value: '240', unit: 'm D+', label: 'par boucle' },
@@ -32,6 +34,9 @@ const loopSteps = [
         <a href="#questions">FAQ</a>
         <a href="#sponsors">Sponsors</a>
       </nav>
+      <a class="header-cta" href={registrationUrl} target="_blank" rel="noreferrer">
+        S’inscrire <span aria-hidden="true">↗</span>
+      </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Ouvrir le menu"><span></span><span></span></button>
     </header>
 
@@ -50,9 +55,11 @@ const loopSteps = [
             <p class="hero-lead">Une boucle. Une heure.<br /><em>Jusqu’au dernier.</em></p>
             <p class="hero-description">Les sapins pour décor. Le mental pour moteur.<br />Et toujours, une nouvelle raison de repartir.</p>
             <div class="hero-actions">
-              <a class="button button-accent" href="#concept">Découvrir le concept <span aria-hidden="true">↓</span></a>
+              <a class="button button-accent" href={registrationUrl} target="_blank" rel="noreferrer">
+                S’inscrire à la course <span aria-hidden="true">↗</span>
+              </a>
+              <a class="button button-ghost" href="#concept">Découvrir le concept <span aria-hidden="true">↓</span></a>
             </div>
-            <p class="hero-registration-note">Le nouveau site d’inscription sera bientôt disponible.</p>
           </div>
           <aside class="race-pass" aria-label="Votre rendez-vous à Gilley">
             <div class="pass-top"><span>Votre prochain départ</span><span class="edition-tag">Édition 01</span></div>
@@ -222,7 +229,10 @@ const loopSteps = [
         <div class="container faq-layout">
           <div><p class="eyebrow"><span></span> Avant le premier tour</p><h2 id="faq-title">Le départ,<br /><em>l’esprit libre.</em></h2><p>Une autre question ?<br /><a href="mailto:backyardhautdoubs@gmail.com">Écrivez à l’organisation <span aria-hidden="true">↗</span></a></p></div>
           <div class="faq-list">
-            <details><summary>Comment s’inscrire ?<span aria-hidden="true">+</span></summary><p>Le nouveau site d’inscription sera bientôt disponible. Le lien sera publié ici.</p></details>
+            <details>
+              <summary>Comment s’inscrire ?<span aria-hidden="true">+</span></summary>
+              <p>Pour participer à la Backyard du Haut-Doubs, rendez-vous sur <a href={registrationUrl} target="_blank" rel="noreferrer">la page d’inscription sur Yaka Chrono</a>.</p>
+            </details>
             <details>
               <summary>Comment annuler mon inscription ?<span aria-hidden="true">+</span></summary>
               <p>Envoyez votre demande à <a href="mailto:backyardhautdoubs@gmail.com">backyardhautdoubs@gmail.com</a>. Le remboursement dépend de la date de réception de votre demande.<br />
@@ -274,6 +284,7 @@ const loopSteps = [
         </a>
         <p>Une boucle de 6,706 km.<br />Chaque heure. Jusqu’au dernier.</p>
         <div>
+          <a href={registrationUrl} target="_blank" rel="noreferrer">S’inscrire à la course</a>
           <a href="mailto:backyardhautdoubs@gmail.com">Nous contacter</a>
           <a href="/reglement-backyard-haut-doubs.pdf" download>T&#233;l&#233;charger le r&#232;glement (PDF)</a>
           <a class="footer-social-link" href="https://www.facebook.com/profile.php?id=61596075675965" target="_blank" rel="noreferrer" aria-label="Retrouvez Backyard du Haut-Doubs sur Facebook">
